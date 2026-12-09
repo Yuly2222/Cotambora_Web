@@ -62,12 +62,14 @@ export function Programs() {
                       src={mainSrc}
                       alt={program.name}
                       variant={main}
+                      sizes="(min-width: 1024px) 220px, 40vw"
                       className="col-span-2 mt-8 aspect-[3/4] w-full rounded-sm sm:mt-10"
                     />
                     <SiteImage
                       src={secondarySrc}
                       alt={`${program.name} — ${program.category}`}
                       variant={secondary}
+                      sizes="(min-width: 1024px) 330px, 60vw"
                       className="col-span-3 aspect-[4/5] w-full rounded-sm"
                     />
                   </Reveal>
@@ -77,6 +79,7 @@ export function Programs() {
                       src={mainSrc}
                       alt={program.name}
                       variant={main}
+                      sizes="(min-width: 1024px) 530px, 100vw"
                       className="aspect-[4/5] w-full rounded-sm border border-ink-100"
                     />
                   </Reveal>
@@ -113,6 +116,7 @@ export function Programs() {
                       src={secondarySrc}
                       alt={`${program.name} — ${program.category}`}
                       variant={secondary}
+                      sizes="384px"
                       className="mt-6 aspect-[16/10] w-full max-w-sm rounded-sm border border-ink-100"
                     />
                   ) : null}
