@@ -1,4 +1,4 @@
-// Usado por los smoke tests y el canary para confirmar qué versión está viva.
+// Muestra qué versión está viva (la usan los smoke tests y sirve para revisar a mano).
 export const dynamic = "force-dynamic";
 
 export function GET() {
