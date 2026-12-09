@@ -31,6 +31,7 @@ Abre [http://localhost:3000](http://localhost:3000).
 | `npm run start` | Sirve el build de producción |
 | `npm run lint` | Linter (ESLint + reglas de Next.js) |
 | `npm run typecheck` | Verificación de tipos de TypeScript |
+| `npm run smoke -- <url>` | Smoke test contra un despliegue (local, dev, test o prod) |
 
 ## Estructura del proyecto
 
@@ -124,12 +125,48 @@ Antes de publicar el sitio, revisa también:
 - Configurar un dominio propio y forzar HTTPS (Vercel lo hace automáticamente).
 - Si se agregan imágenes externas (CMS, CDN), añadir el dominio a `images.remotePatterns` en `next.config.mjs` en lugar de desactivar la optimización de imágenes.
 
-## Despliegue en Vercel
+## Ambientes y despliegue
 
-1. Sube el repositorio a GitHub (ya está conectado a `Yuly2222/Cotambora_Web`).
-2. En [vercel.com/new](https://vercel.com/new), importa el repositorio — Vercel detecta Next.js automáticamente, no requiere configuración adicional.
-3. Define las variables de entorno de `.env.example` en Project Settings → Environment Variables (al menos `NEXT_PUBLIC_SITE_URL` con el dominio final).
-4. Cada push a `main` genera un despliegue de producción; cada pull request genera un *preview deployment* automático.
+Un solo proyecto de Vercel, un ambiente por rama:
+
+| Ambiente | Rama | Vercel | Dominio (ejemplo) | Indexable |
+| --- | --- | --- | --- | --- |
+| **dev** | `dev` | Preview | `dev-cotambora.vercel.app` | No |
+| **test** | `test` | Preview | `test-cotambora.vercel.app` | No |
+| **prod** | `main` | Production (staged + canary) | dominio real | Sí |
+
+Flujo de un cambio: rama de trabajo → PR a `dev` → PR `dev` → `test` (se valida ahí) → PR `test` → `main`. Cada PR y cada push pasan por CI (`.github/workflows/ci.yml`: lint, build, tipos y smoke test local).
+
+`robots.txt` bloquea a los buscadores fuera de producción (`VERCEL_ENV !== "production"`), así dev y test no compiten con el sitio real en Google.
+
+### Canary en producción
+
+`.github/workflows/deploy.yml` se ejecuta cuando Vercel termina un despliegue:
+
+1. **dev / test / PRs**: corre `scripts/smoke.mjs` contra la URL del despliegue.
+2. **main**: Vercel crea el despliegue de producción *staged* (con variables de prod, pero sin tráfico). Se le corre el smoke test; si pasa, se promueve con `vercel promote`, se verifica el dominio real (`/api/health` debe reportar el commit nuevo) y, si algo falla después de promover, se hace `vercel rollback` automático a la versión anterior.
+
+En el plan Hobby esto es un canary "todo o nada" (la versión nueva se prueba en producción antes de recibir tráfico). Para enviar un porcentaje gradual de usuarios (10% → 50% → 100%) hace falta el plan Pro: activa **Settings → Rolling Releases** y la promoción de este mismo workflow arranca el rollout gradual.
+
+Prueba local del smoke test: `npm run build && npm start` y en otra terminal `npm run smoke -- http://localhost:3000`.
+
+### Configuración (una sola vez)
+
+En **Vercel** (proyecto `cotambora`):
+
+1. **Settings → Domains**: agrega `dev-cotambora.vercel.app` asignado a la rama `dev` y `test-cotambora.vercel.app` a la rama `test` (o subdominios propios, p. ej. `dev.tudominio.org`).
+2. **Settings → Environment Variables**: define las de `.env.example` para *Production* y para *Preview* limitadas a la rama `test` y a la rama `dev`. En dev/test, `CONTACT_EMAIL_TO` debe ser un buzón de pruebas.
+3. **Settings → Deployment Protection → Protection Bypass for Automation**: genera el secreto (lo usa el smoke test para entrar a URLs protegidas).
+4. **Settings → Environments → Production**: desactiva *Auto-assign Custom Production Domains* (esto hace que `main` quede *staged* hasta que el canary lo promueva).
+5. **Account Settings → Tokens**: crea un token para GitHub Actions.
+
+En **GitHub** (Settings → Secrets and variables → Actions):
+
+- Secretos: `VERCEL_TOKEN` y `VERCEL_AUTOMATION_BYPASS_SECRET`.
+- Variables: `PRODUCTION_URL` (p. ej. `https://cotambora.org`, sin `/` final; **definirla activa el pipeline**) y, si el proyecto está en un equipo de Vercel, `VERCEL_SCOPE` con el slug del equipo.
+- Recomendado: Settings → Branches → proteger `main` y `test` exigiendo el check *Lint, build y typecheck*.
+
+Rollback manual en cualquier momento: Vercel → Deployments → *Instant Rollback*, o `npx vercel rollback`.
 
 ## Escalabilidad
 

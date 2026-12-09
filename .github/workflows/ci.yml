@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, test, dev]
   pull_request:
-    branches: [main]
+    branches: [main, test, dev]
   workflow_dispatch:
 
 # Cancela ejecuciones anteriores del mismo branch/PR cuando llega un push nuevo.
@@ -54,3 +54,9 @@ jobs:
 
       - name: Verificación de tipos
         run: npm run typecheck
+
+      - name: Smoke test local
+        run: |
+          npm start &
+          for i in $(seq 30); do curl -fs localhost:3000/api/health >/dev/null && break; sleep 1; done
+          npm run smoke -- http://localhost:3000
