@@ -29,16 +29,16 @@ export function About() {
               ))}
             </div>
 
-            <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-ink-100 pt-8">
+            <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-ink-100 pt-8 sm:grid-cols-4">
               {aboutContent.stats.map((stat) => (
-                <div key={stat.label}>
-                  <dt className="sr-only">{stat.label}</dt>
+                // <dt> debe ir antes que <dd>; flex-col-reverse muestra la cifra arriba.
+                <div key={stat.label} className="flex flex-col-reverse">
+                  <dt className="mt-1 text-xs leading-snug text-ink-400 sm:text-sm">
+                    {stat.label}
+                  </dt>
                   <dd className="font-display text-3xl font-semibold text-brand sm:text-4xl">
                     {stat.value}
                   </dd>
-                  <p className="mt-1 text-xs leading-snug text-ink-400 sm:text-sm">
-                    {stat.label}
-                  </p>
                 </div>
               ))}
             </dl>

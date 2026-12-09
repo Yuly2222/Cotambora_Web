@@ -32,7 +32,7 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-sand-100/80 transition-colors hover:text-accent-400"
+              className="text-sm font-medium text-sand-100 transition-colors hover:text-accent-400"
             >
               {link.label}
             </a>
