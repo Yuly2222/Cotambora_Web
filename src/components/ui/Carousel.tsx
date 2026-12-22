@@ -86,7 +86,8 @@ export function Carousel({
             ›
           </button>
 
-          <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5 sm:bottom-4">
+          {/* Área táctil de 24px (mínimo recomendado) con el punto visible dentro. */}
+          <div className="absolute inset-x-0 bottom-2 flex justify-center sm:bottom-3">
             {slides.map((s, i) => (
               <button
                 key={s.src}
@@ -94,10 +95,14 @@ export function Carousel({
                 onClick={() => goTo(i)}
                 aria-label={`Ir a la foto ${i + 1} de ${count}`}
                 aria-current={i === index}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === index ? "w-5 bg-accent-500" : "w-1.5 bg-white/60 hover:bg-white/90"
-                }`}
-              />
+                className="group/dot flex h-6 min-w-6 items-center justify-center px-1"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all ${
+                    i === index ? "w-6 bg-accent-500" : "w-2 bg-white/60 group-hover/dot:bg-white/90"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </>

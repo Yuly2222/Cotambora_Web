@@ -48,7 +48,8 @@ export function Hero() {
             // Las fotos de eventos pesan bastante: un intervalo corto las corta
             // a mitad de carga y se ve la foto en negro. 6s da margen suficiente.
             intervalMs={6000}
-            sizes="100vw"
+            // El contenedor llega como máximo a 1120px (1200 - padding).
+            sizes="(min-width: 1200px) 1120px, 100vw"
             className="aspect-video w-full"
           />
         </Reveal>

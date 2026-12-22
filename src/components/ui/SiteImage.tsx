@@ -41,7 +41,9 @@ export function SiteImage({
         alt={alt}
         fill
         sizes={sizes}
-        priority={priority}
+        // Next 16: `priority` está obsoleto y ya no pone fetchpriority; se piden ambos explícitamente.
+        preload={priority}
+        fetchPriority={priority ? "high" : undefined}
         className="object-cover"
         onError={() => setFailed(true)}
       />

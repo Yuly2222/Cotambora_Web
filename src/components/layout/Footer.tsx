@@ -9,13 +9,13 @@ export function Footer() {
       <Container className="flex flex-col gap-10 py-14 md:flex-row md:justify-between">
         <div className="max-w-sm">
           <p className="font-display text-xl font-semibold">{siteConfig.name}</p>
-          <p className="mt-3 text-sm leading-relaxed text-sand-100/70">
+          <p className="mt-3 text-sm leading-relaxed text-sand-100/90">
             {siteConfig.description}
           </p>
         </div>
 
-        <div className="flex flex-col gap-2 text-sm text-sand-100/70">
-          <p className="mb-1 font-medium uppercase tracking-wide text-sand-100/50">
+        <div className="flex flex-col gap-2 text-sm text-sand-100/90">
+          <p className="mb-1 font-medium uppercase tracking-wide text-sand-100/80">
             Navegación
           </p>
           {navLinks.map((link) => (
@@ -25,8 +25,8 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-2 text-sm text-sand-100/70">
-          <p className="mb-1 font-medium uppercase tracking-wide text-sand-100/50">
+        <div className="flex flex-col gap-2 text-sm text-sand-100/90">
+          <p className="mb-1 font-medium uppercase tracking-wide text-sand-100/80">
             Contacto
           </p>
           <a href={`mailto:${siteConfig.email}`} className="hover:text-accent-400">
@@ -36,10 +36,10 @@ export function Footer() {
             {siteConfig.phone}
           </a>
           <div className="mt-2 flex gap-4">
-            <a href={siteConfig.social.instagram} className="hover:text-accent-400" aria-label="Instagram">
+            <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-accent-400">
               Instagram
             </a>
-            <a href={siteConfig.social.facebook} className="hover:text-accent-400" aria-label="Facebook">
+            <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-accent-400">
               Facebook
             </a>
             <a
@@ -56,7 +56,7 @@ export function Footer() {
       </Container>
 
       <Container>
-        <div className="border-t border-white/10 py-6 text-xs text-sand-100/50">
+        <div className="border-t border-white/10 py-6 text-xs text-sand-100/80">
           © {year} {siteConfig.legalName}. Todos los derechos reservados.
         </div>
       </Container>

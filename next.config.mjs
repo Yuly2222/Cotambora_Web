@@ -23,6 +23,11 @@ const securityHeaders = [
     value: "max-age=63072000; includeSubDomains; preload",
   },
   {
+    // Aísla la ventana de pestañas abiertas desde otros sitios (recomendado por Lighthouse).
+    key: "Cross-Origin-Opener-Policy",
+    value: "same-origin",
+  },
+  {
     key: "X-DNS-Prefetch-Control",
     value: "on",
   },
