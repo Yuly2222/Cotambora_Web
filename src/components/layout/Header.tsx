@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { navLinks, siteConfig } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import siteIcon from "@/app/icon.png";
@@ -12,8 +13,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-brand/95 backdrop-blur">
       <Container className="flex h-16 items-center justify-between sm:h-20">
-        <a
-          href="#inicio"
+        <Link
+          href="/#inicio"
           className="flex items-center gap-2.5 font-display text-lg font-semibold text-sand-100 sm:text-xl"
         >
           <Image
@@ -25,7 +26,7 @@ export function Header() {
             className="h-8 w-8 rounded-sm sm:h-9 sm:w-9"
           />
           {siteConfig.name}
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (

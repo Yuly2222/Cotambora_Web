@@ -33,6 +33,17 @@ const checks = [
       assert(res.status === 200, `${path} status ${res.status}`);
     }
   }],
+  ["cada servicio tiene su página", async () => {
+    const xml = await (await fetch(url("/sitemap.xml"), { headers })).text();
+    const paths = [...xml.matchAll(/\/servicios\/[^<]+/g)].map(([path]) => path);
+    assert(paths.length > 0, "el sitemap no lista servicios");
+    for (const path of paths) {
+      const res = await fetch(url(path), { headers });
+      assert(res.status === 200, `${path} status ${res.status}`);
+    }
+    const missing = await fetch(url("/servicios/no-existe"), { headers });
+    assert(missing.status === 404, `servicio inexistente: status ${missing.status}`);
+  }],
   ["contacto rechaza datos inválidos (no envía correo)", async () => {
     const res = await fetch(url("/api/contact"), {
       method: "POST",

@@ -17,3 +17,28 @@ body {
 :focus-visible {
   @apply outline-2 outline-offset-2 outline-accent-500;
 }
+
+/*
+ * Apertura suave de los desplegables de "Programas". Donde el navegador aún no
+ * anima alturas automáticas (interpolate-size), solo se desvanece o abre directo.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  #programas details {
+    interpolate-size: allow-keywords;
+  }
+
+  #programas details::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      block-size 400ms ease,
+      opacity 400ms ease,
+      content-visibility 400ms allow-discrete;
+  }
+
+  #programas details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}

@@ -8,13 +8,13 @@ export function About() {
   return (
     <section id="nosotros" className="bg-sand-100 py-20 sm:py-28">
       <Container>
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           <Reveal>
             <SiteImage
               src={aboutContent.image.src}
               alt={aboutContent.image.alt}
               variant="sand"
-              className="aspect-[4/5] w-full rounded-sm border border-ink-100"
+              className="aspect-[3/2] w-full rounded-sm border border-ink-100"
             />
           </Reveal>
 

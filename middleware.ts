@@ -14,6 +14,7 @@ export function middleware(request: NextRequest) {
     style-src 'self' 'unsafe-inline';
     img-src 'self' blob: data:;
     font-src 'self';
+    frame-src https://www.youtube-nocookie.com;
     object-src 'none';
     base-uri 'self';
     form-action 'self';

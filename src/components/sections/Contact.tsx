@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-export function Contact() {
+export function Contact({ defaultMessage }: { defaultMessage?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -63,10 +63,10 @@ export function Contact() {
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
-            <SectionHeading eyebrow="Hablemos" title="Contáctanos" />
+            <SectionHeading eyebrow="Hablemos" title="Cotiza tu evento" />
             <p className="mt-6 max-w-md text-base leading-relaxed text-ink-600">
-              ¿Quieres vincularte a nuestros programas, proponer una alianza o invitarnos a un
-              evento? Escríbenos y te responderemos lo antes posible.
+              Cuéntanos la fecha, el lugar y el tipo de evento, y qué show te interesa. Atendemos en
+              Bogotá y toda la Sabana. También puedes escribirnos para proponer una alianza. Te responderemos lo antes posible.
             </p>
 
             <div className="mt-8 space-y-2 text-sm text-ink-600">
@@ -120,6 +120,7 @@ export function Contact() {
                 <textarea
                   id="message"
                   name="message"
+                  defaultValue={defaultMessage}
                   required
                   minLength={10}
                   maxLength={2000}

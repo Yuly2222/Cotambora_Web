@@ -56,7 +56,10 @@ export function Hero() {
 
         <Reveal delay={120}>
           <h1 className="mt-8 font-display text-6xl font-semibold leading-[0.95] tracking-tight text-sand-100 sm:mt-10 sm:text-7xl md:text-8xl">
-            {heroContent.title}
+            {heroContent.title}{" "}
+            <span className="mt-4 block max-w-3xl text-2xl font-medium leading-tight tracking-normal text-accent-400 sm:text-3xl">
+              {heroContent.subtitle}
+            </span>
           </h1>
         </Reveal>
 
