@@ -179,12 +179,15 @@ export function Programs() {
 
                   <Link
                     href={`/servicios/${program.slug}`}
-                    className={`mt-6 inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline ${
-                      isDark ? "text-accent-400" : "text-brand"
-                    }`}
+                    className="group/cta mt-8 inline-flex w-full items-center justify-center gap-3 rounded-sm bg-accent-500 px-8 py-4 text-base font-semibold text-ink-900 shadow-lg transition-colors hover:bg-accent-600 focus-visible:outline-brand sm:w-auto"
                   >
                     Ver videos y precios<span className="sr-only"> de {program.name}</span>{" "}
-                    <span aria-hidden="true">→</span>
+                    <span
+                      aria-hidden="true"
+                      className="transition-transform group-hover/cta:translate-x-1 motion-reduce:transition-none"
+                    >
+                      →
+                    </span>
                   </Link>
                 </Reveal>
               </div>
