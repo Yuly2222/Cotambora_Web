@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
           to: [to],
           reply_to: email,
           subject: `Nuevo mensaje de contacto de ${name}`,
-          text: `Nombre: ${name}\nCorreo: ${email}\n\nMensaje:\n${message}`,
+          text: `Nombre: ${name}\nCorreo: ${email}\nAutorizó el tratamiento de datos: sí (${new Date().toISOString()})\n\nMensaje:\n${message}`,
         }),
       });
 
@@ -77,6 +77,13 @@ export async function POST(request: NextRequest) {
         { status: 502 },
       );
     }
+  } else if (process.env.VERCEL_ENV === "production") {
+    // En producción nunca se confirma un mensaje que no se envió.
+    console.error("[contact] Faltan RESEND_API_KEY/CONTACT_EMAIL_TO en producción.");
+    return NextResponse.json(
+      { error: "No se pudo enviar el mensaje. Escríbenos por WhatsApp o al correo." },
+      { status: 503 },
+    );
   } else {
     // Sin proveedor de correo configurado: se registra para desarrollo.
     console.warn("[contact] RESEND_API_KEY/CONTACT_EMAIL_TO no configurados; mensaje no enviado:", {

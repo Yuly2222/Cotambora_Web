@@ -19,15 +19,15 @@ body {
 }
 
 /*
- * Apertura suave de los desplegables de "Programas". Donde el navegador aún no
+ * Apertura suave de los desplegables (<details>). Donde el navegador aún no
  * anima alturas automáticas (interpolate-size), solo se desvanece o abre directo.
  */
 @media (prefers-reduced-motion: no-preference) {
-  #programas details {
+  details {
     interpolate-size: allow-keywords;
   }
 
-  #programas details::details-content {
+  details::details-content {
     block-size: 0;
     opacity: 0;
     overflow: clip;
@@ -37,7 +37,7 @@ body {
       content-visibility 400ms allow-discrete;
   }
 
-  #programas details[open]::details-content {
+  details[open]::details-content {
     block-size: auto;
     opacity: 1;
   }

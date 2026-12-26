@@ -9,26 +9,30 @@ const variants: PlaceholderVariant[] = ["accent", "ink", "sand"];
 // Fotos de eventos del carrusel: archivos en public/images/eventos/.
 // Para cambiarlas, sube el archivo y edita esta lista. Si queda vacía,
 // se usan como respaldo las fotos de "Programas".
-const eventPhotos = ["evento-1.png", "evento-2.png", "evento-3.png"];
+const eventPhotos = [
+  { file: "evento-1.png", alt: "Afiche de Cotambora Fest, rumba de fin de año con la orquesta Cotambora" },
+  { file: "evento-2.png", alt: "Afiche de la obra de teatro navideña Por una vaca" },
+  { file: "evento-3.png", alt: "Afiche de la obra A la diestra de Dios Padre, de Cotaverso Teatro" },
+];
 
 const fallbackSlides: CarouselSlide[] = programs.flatMap((program, i) => [
   {
     src: `/images/programas/${program.slug}-1.jpg`,
-    alt: `${program.name} — fotografía 1`,
+    alt: program.imageAlts[0],
     variant: variants[(i * 2) % variants.length],
   },
   {
     src: `/images/programas/${program.slug}-2.jpg`,
-    alt: `${program.name} — fotografía 2`,
+    alt: program.imageAlts[1],
     variant: variants[(i * 2 + 1) % variants.length],
   },
 ]);
 
 const heroSlides: CarouselSlide[] =
   eventPhotos.length > 0
-    ? eventPhotos.map((file, i) => ({
+    ? eventPhotos.map(({ file, alt }, i) => ({
         src: `/images/eventos/${file}`,
-        alt: `Evento Cotambora — fotografía ${i + 1}`,
+        alt,
         variant: variants[i % variants.length],
       }))
     : fallbackSlides;

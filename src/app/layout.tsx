@@ -49,13 +49,17 @@ export default async function RootLayout({
   // distinto en cada request para la CSP, así que la página no puede
   // quedar prerenderizada de forma estática con un nonce fijo (o ausente),
   // o el navegador bloqueará los scripts por no coincidir con el header CSP.
-  await headers();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
     <html lang="es" className={`${sans.variable} ${display.variable}`}>
       <body className="font-sans">
         {children}
         <WhatsAppButton />
+        {/* Vercel Web Analytics, sin cookies. Se activa en Vercel > Analytics > Enable. */}
+        {process.env.VERCEL_ENV === "production" ? (
+          <script defer nonce={nonce} src="/_vercel/insights/script.js" />
+        ) : null}
       </body>
     </html>
   );

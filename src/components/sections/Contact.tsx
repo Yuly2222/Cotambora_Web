@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { siteConfig } from "@/content/site";
 import { Container } from "@/components/ui/Container";
@@ -23,6 +24,7 @@ export function Contact({ defaultMessage }: { defaultMessage?: string }) {
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
       message: String(formData.get("message") ?? ""),
+      consent: formData.get("consent") === "on",
       company: String(formData.get("company") ?? ""), // honeypot
     };
 
@@ -59,7 +61,7 @@ export function Contact({ defaultMessage }: { defaultMessage?: string }) {
   }
 
   return (
-    <section id="contacto" className="bg-sand-100 py-20 sm:py-28">
+    <section id="contacto" className="scroll-mt-12 bg-sand-100 py-20 sm:scroll-mt-0 sm:py-28">
       <Container>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
@@ -94,7 +96,7 @@ export function Contact({ defaultMessage }: { defaultMessage?: string }) {
                   minLength={2}
                   maxLength={100}
                   autoComplete="name"
-                  className="w-full rounded-sm border border-ink-100 bg-white px-4 py-2.5 text-sm text-ink-900 outline-none transition-colors focus:border-brand"
+                  className="w-full rounded-sm border border-ink-400 bg-white px-4 py-2.5 text-base text-ink-900 outline-none transition-colors focus:border-brand focus:ring-1 focus:ring-brand"
                 />
               </div>
 
@@ -109,7 +111,7 @@ export function Contact({ defaultMessage }: { defaultMessage?: string }) {
                   required
                   maxLength={200}
                   autoComplete="email"
-                  className="w-full rounded-sm border border-ink-100 bg-white px-4 py-2.5 text-sm text-ink-900 outline-none transition-colors focus:border-brand"
+                  className="w-full rounded-sm border border-ink-400 bg-white px-4 py-2.5 text-base text-ink-900 outline-none transition-colors focus:border-brand focus:ring-1 focus:ring-brand"
                 />
               </div>
 
@@ -125,7 +127,7 @@ export function Contact({ defaultMessage }: { defaultMessage?: string }) {
                   minLength={10}
                   maxLength={2000}
                   rows={5}
-                  className="w-full resize-none rounded-sm border border-ink-100 bg-white px-4 py-2.5 text-sm text-ink-900 outline-none transition-colors focus:border-brand"
+                  className="w-full resize-none rounded-sm border border-ink-400 bg-white px-4 py-2.5 text-base text-ink-900 outline-none transition-colors focus:border-brand focus:ring-1 focus:ring-brand"
                 />
               </div>
 
@@ -133,6 +135,24 @@ export function Contact({ defaultMessage }: { defaultMessage?: string }) {
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="company">Empresa</label>
                 <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
+
+              <div className="flex items-start gap-3">
+                <input
+                  id="consent"
+                  name="consent"
+                  type="checkbox"
+                  required
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-brand focus-visible:outline-brand"
+                />
+                <label htmlFor="consent" className="text-sm leading-relaxed text-ink-600">
+                  Autorizo a la {siteConfig.legalName} a tratar mis datos para responder mi solicitud,
+                  según la{" "}
+                  <Link href="/privacidad" target="_blank" className="font-medium text-brand underline">
+                    política de privacidad
+                  </Link>
+                  .
+                </label>
               </div>
 
               <button

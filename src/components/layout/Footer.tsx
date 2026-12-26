@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { navLinks, siteConfig } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 
@@ -19,7 +20,7 @@ export function Footer() {
             Navegación
           </p>
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="hover:text-accent-400">
+            <a key={link.href} href={link.href} className="hover:text-accent-100">
               {link.label}
             </a>
           ))}
@@ -29,24 +30,24 @@ export function Footer() {
           <p className="mb-1 font-medium uppercase tracking-wide text-sand-100/80">
             Contacto
           </p>
-          <a href={`mailto:${siteConfig.email}`} className="hover:text-accent-400">
+          <a href={`mailto:${siteConfig.email}`} className="hover:text-accent-100">
             {siteConfig.email}
           </a>
-          <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="hover:text-accent-400">
+          <a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="hover:text-accent-100">
             {siteConfig.phone}
           </a>
           <div className="mt-2 flex gap-4">
-            <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-accent-400">
+            <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-accent-100">
               Instagram
             </a>
-            <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-accent-400">
+            <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-accent-100">
               Facebook
             </a>
             <a
               href={siteConfig.social.youtube}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-accent-400"
+              className="hover:text-accent-100"
               aria-label="YouTube"
             >
               YouTube
@@ -56,8 +57,18 @@ export function Footer() {
       </Container>
 
       <Container>
-        <div className="border-t border-white/10 py-6 text-xs text-sand-100/80">
-          © {year} {siteConfig.legalName}. Todos los derechos reservados.
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/10 py-6 text-xs text-sand-100/90">
+          <p>
+            © {year} {siteConfig.legalName}. Todos los derechos reservados.
+          </p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/privacidad" className="py-1 hover:text-accent-100">
+              Política de privacidad
+            </Link>
+            <Link href="/terminos" className="py-1 hover:text-accent-100">
+              Términos y condiciones
+            </Link>
+          </div>
         </div>
       </Container>
     </footer>

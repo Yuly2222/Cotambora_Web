@@ -93,7 +93,7 @@ Todas las fotos van dentro de `public/images/` con el nombre exacto de esta tabl
 | Galería | `public/images/galeria/encuentro-agrupaciones.jpg` | Cuadrada o apaisada | 1200×1200 px |
 | Ícono del sitio (favicon) | `src/app/icon.png` (no va en `public/images`) | Cuadrada | 512×512 px |
 
-**Para agregar un grupo cultural nuevo** (más allá de los 7 actuales): añade su objeto en el arreglo `programs` de [`src/content/site.ts`](src/content/site.ts) con un `slug` propio (p. ej. `"champeta"`), y sube sus fotos como `public/images/programas/champeta-1.jpg` y `champeta-2.jpg` — el número, el color y el diseño de la tarjeta se calculan solos, y su página queda en `/servicios/champeta`.
+**Para agregar un grupo cultural nuevo** (más allá de los 7 actuales): añade su objeto en el arreglo `programs` de [`src/content/site.ts`](src/content/site.ts) con un `slug` propio (p. ej. `"champeta"`) y la descripción de sus dos fotos en `imageAlts`, y sube sus fotos como `public/images/programas/champeta-1.jpg` y `champeta-2.jpg` — el número, el color y el diseño de la tarjeta se calculan solos, y su página queda en `/servicios/champeta`.
 
 **Para cambiar el precio o los videos de un servicio**: edita `price` y `videos` de ese grupo en el mismo arreglo `programs`. En `videos` se pegan los enlaces de YouTube tal cual, entre comillas y separados por comas. Mientras esté vacío, la página enlaza al canal.
 
@@ -109,8 +109,9 @@ El endpoint `POST /api/contact` (`src/app/api/contact/route.ts`) incluye:
 
 - Validación de datos con **Zod** (nombre, correo, mensaje).
 - Campo **honeypot** anti-spam (invisible para personas).
+- **Autorización de datos** obligatoria (Ley 1581 de 2012), enlazada a `/privacidad`.
 - **Rate limiting** básico por IP (5 solicitudes/minuto) para mitigar abuso.
-- Envío de correo opcional vía [Resend](https://resend.com): configura `RESEND_API_KEY` y `CONTACT_EMAIL_TO` en las variables de entorno. Sin esas variables, el endpoint valida y registra el mensaje en el log del servidor (útil en desarrollo).
+- Envío de correo opcional vía [Resend](https://resend.com): configura `RESEND_API_KEY` y `CONTACT_EMAIL_TO` en las variables de entorno. Sin esas variables, el endpoint solo valida y registra el aviso en el log (útil en desarrollo); en producción responde error para no confirmar mensajes que no se enviaron.
 
 > **Nota de escalabilidad**: el rate limiter actual vive en memoria del proceso, por lo que en un despliegue serverless con múltiples instancias el límite no se comparte globalmente. Para tráfico alto en producción, sustituir `src/lib/rate-limit.ts` por un almacén compartido como Upstash Redis (`@upstash/ratelimit`), manteniendo la misma firma de función.
 

@@ -37,6 +37,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: siteConfig.name,
       locale: "es_CO",
       type: "website",
+      // Definir openGraph aquí descarta la imagen heredada de app/opengraph-image.jpg.
+      images: [{ url: "/opengraph-image.jpg", width: 1200, height: 630 }],
     },
   };
 }
@@ -49,16 +51,30 @@ export default async function ServicePage({ params }: Props) {
     <>
       <Header />
       <main>
-        <section className="bg-ink-900 py-14 sm:py-20">
-          <Container>
-            <Link
-              href="/#programas"
-              className="text-sm font-medium text-sand-100/70 underline-offset-4 hover:text-sand-100 hover:underline"
-            >
-              <span aria-hidden="true">←</span> Todos los servicios
-            </Link>
+        {/* Fija bajo el encabezado (h-16 / sm:h-20), visible al bajar por la página. */}
+        <Link
+          href="/#programas"
+          aria-label="Regresar a todos los servicios"
+          title="Regresar"
+          className="fixed left-4 top-20 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-ink-100 bg-sand-100 text-ink-900 shadow-lg transition-colors hover:bg-accent-500 sm:top-24"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-5 w-5"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+        </Link>
 
-            <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-16">
+        <section className="bg-ink-900 pb-14 pt-20 sm:py-20">
+          <Container>
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-16">
               <div>
                 <p className="text-sm font-medium uppercase tracking-[0.2em] text-accent-400">
                   {program.category}
@@ -86,7 +102,7 @@ export default async function ServicePage({ params }: Props) {
 
               <SiteImage
                 src={`/images/programas/${program.slug}-1.jpg`}
-                alt={program.name}
+                alt={program.imageAlts[0]}
                 priority
                 sizes="(min-width: 1024px) 430px, 100vw"
                 className="aspect-[4/5] w-full rounded-sm"

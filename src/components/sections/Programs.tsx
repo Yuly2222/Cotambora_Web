@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { programs, services } from "@/content/site";
+import { Chevron } from "@/components/ui/Chevron";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SiteImage } from "@/components/ui/SiteImage";
@@ -100,20 +101,7 @@ export function Programs() {
                 <h3 className="min-w-0 flex-1 font-display text-2xl font-semibold tracking-tight sm:text-4xl">
                   {program.name}
                 </h3>
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className={`h-7 w-7 shrink-0 transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none ${
-                    isDark ? "text-accent-400" : "text-brand"
-                  }`}
-                >
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
+                <Chevron className={isDark ? "text-accent-400" : "text-brand"} />
               </Container>
             </summary>
 
@@ -123,14 +111,14 @@ export function Programs() {
                   <Reveal className={`grid grid-cols-5 gap-3 sm:gap-4 ${reversed ? "lg:order-2" : "lg:order-1"}`}>
                     <SiteImage
                       src={mainSrc}
-                      alt={program.name}
+                      alt={program.imageAlts[0]}
                       variant={main}
                       sizes="(min-width: 1024px) 220px, 40vw"
                       className="col-span-2 mt-8 aspect-[3/4] w-full rounded-sm sm:mt-10"
                     />
                     <SiteImage
                       src={secondarySrc}
-                      alt={`${program.name} — ${program.category}`}
+                      alt={program.imageAlts[1]}
                       variant={secondary}
                       sizes="(min-width: 1024px) 330px, 60vw"
                       className="col-span-3 aspect-[4/5] w-full rounded-sm"
@@ -140,7 +128,7 @@ export function Programs() {
                   <Reveal className={reversed ? "lg:order-2" : "lg:order-1"}>
                     <SiteImage
                       src={mainSrc}
-                      alt={program.name}
+                      alt={program.imageAlts[0]}
                       variant={main}
                       sizes="(min-width: 1024px) 530px, 100vw"
                       className="aspect-[4/5] w-full rounded-sm border border-ink-100"
@@ -170,7 +158,7 @@ export function Programs() {
                   {!isDark ? (
                     <SiteImage
                       src={secondarySrc}
-                      alt={`${program.name} — ${program.category}`}
+                      alt={program.imageAlts[1]}
                       variant={secondary}
                       sizes="384px"
                       className="mt-6 aspect-[16/10] w-full max-w-sm rounded-sm border border-ink-100"
