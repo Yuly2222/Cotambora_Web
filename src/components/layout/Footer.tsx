@@ -3,7 +3,8 @@ import { navLinks, siteConfig } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  // Mínimo 2027; de ahí en adelante cambia solo cada año.
+  const year = Math.max(2027, new Date().getFullYear());
 
   return (
     <footer className="bg-brand text-sand-100">
