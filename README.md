@@ -39,6 +39,7 @@ Abre [http://localhost:3000](http://localhost:3000).
 src/
   app/                  Rutas (App Router), layout, metadata, API routes
     api/contact/        Endpoint del formulario de contacto
+    servicios/[slug]/   Plantilla de la página de cada servicio (videos, precio y contacto)
   components/
     layout/             Header y Footer
     sections/           Secciones de la página (Hero, Nosotros, Programas, ...)
@@ -76,7 +77,7 @@ Todas las fotos van dentro de `public/images/` con el nombre exacto de esta tabl
 
 | Sección | Archivo | Orientación recomendada | Tamaño mínimo sugerido |
 | --- | --- | --- | --- |
-| Nosotros | `public/images/nosotros.jpg` | Vertical (4:5) | 900×1125 px |
+| Nosotros | `public/images/nosotros.jpg` | Horizontal (3:2) | 1200×800 px |
 | Programas — Orquesta Tropical | `public/images/programas/orquesta-tropical-1.jpg` / `-2.jpg` | `-1` vertical (4:5), `-2` cuadrada | 1000×1250 px / 700×700 px |
 | Programas — Carranga | `public/images/programas/carranga-1.jpg` / `-2.jpg` | igual que arriba | igual que arriba |
 | Programas — Teatro | `public/images/programas/teatro-1.jpg` / `-2.jpg` | igual que arriba | igual que arriba |
@@ -92,11 +93,13 @@ Todas las fotos van dentro de `public/images/` con el nombre exacto de esta tabl
 | Galería | `public/images/galeria/encuentro-agrupaciones.jpg` | Cuadrada o apaisada | 1200×1200 px |
 | Ícono del sitio (favicon) | `src/app/icon.png` (no va en `public/images`) | Cuadrada | 512×512 px |
 
-**Para agregar un grupo cultural nuevo** (más allá de los 7 actuales): añade su objeto en el arreglo `programs` de [`src/content/site.ts`](src/content/site.ts) con un `slug` propio (p. ej. `"champeta"`), y sube sus fotos como `public/images/programas/champeta-1.jpg` y `champeta-2.jpg` — el número, el color y el diseño de la tarjeta se calculan solos.
+**Para agregar un grupo cultural nuevo** (más allá de los 7 actuales): añade su objeto en el arreglo `programs` de [`src/content/site.ts`](src/content/site.ts) con un `slug` propio (p. ej. `"champeta"`) y la descripción de sus dos fotos en `imageAlts`, y sube sus fotos como `public/images/programas/champeta-1.jpg` y `champeta-2.jpg` — el número, el color y el diseño de la tarjeta se calculan solos, y su página queda en `/servicios/champeta`.
+
+**Para cambiar el precio o los videos de un servicio**: edita `price` y `videos` de ese grupo en el mismo arreglo `programs`. En `videos` se pegan los enlaces de YouTube tal cual, entre comillas y separados por comas. Mientras esté vacío, la página enlaza al canal.
 
 **Para agregar una foto nueva a la galería**: añade un objeto `{ id, slug, alt }` al arreglo `galleryImages`, y sube `public/images/galeria/{slug}.jpg`.
 
-**Inicio (Hero)**: el carrusel muestra las fotos de `public/images/eventos/`. Para agregar o quitar una, sube/borra el archivo ahí y actualiza el arreglo `eventPhotos` en [`Hero.tsx`](src/components/sections/Hero.tsx) (requiere deploy). Si el arreglo queda vacío, usa como respaldo las fotos de `public/images/programas/`.
+**Inicio (portada)**: es un collage animado con fotos recortadas (`.webp` con fondo transparente) en `public/images/portada/`. Para cambiar una figura, reemplaza su archivo con el mismo nombre; si cambia de tamaño, o para agregar o quitar figuras, edita el arreglo `figuras` en [`Portada.tsx`](src/components/sections/Portada.tsx).
 
 > Antes estas fotos vivían en Vercel Blob y se listaban en cada visita; eso agotó la cuota gratuita de operaciones de Blob y pausó el proyecto. Por eso ahora son archivos estáticos.
 
@@ -106,8 +109,9 @@ El endpoint `POST /api/contact` (`src/app/api/contact/route.ts`) incluye:
 
 - Validación de datos con **Zod** (nombre, correo, mensaje).
 - Campo **honeypot** anti-spam (invisible para personas).
+- **Autorización de datos** obligatoria (Ley 1581 de 2012), enlazada a `/privacidad`.
 - **Rate limiting** básico por IP (5 solicitudes/minuto) para mitigar abuso.
-- Envío de correo opcional vía [Resend](https://resend.com): configura `RESEND_API_KEY` y `CONTACT_EMAIL_TO` en las variables de entorno. Sin esas variables, el endpoint valida y registra el mensaje en el log del servidor (útil en desarrollo).
+- Envío de correo opcional vía [Resend](https://resend.com): configura `RESEND_API_KEY` y `CONTACT_EMAIL_TO` en las variables de entorno. Sin esas variables, el endpoint solo valida y registra el aviso en el log (útil en desarrollo); en producción responde error para no confirmar mensajes que no se enviaron.
 
 > **Nota de escalabilidad**: el rate limiter actual vive en memoria del proceso, por lo que en un despliegue serverless con múltiples instancias el límite no se comparte globalmente. Para tráfico alto en producción, sustituir `src/lib/rate-limit.ts` por un almacén compartido como Upstash Redis (`@upstash/ratelimit`), manteniendo la misma firma de función.
 

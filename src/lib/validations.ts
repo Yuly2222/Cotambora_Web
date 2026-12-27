@@ -16,9 +16,11 @@ export const contactFormSchema = z.object({
     .trim()
     .min(10, "El mensaje debe tener al menos 10 caracteres.")
     .max(2000, "El mensaje es demasiado largo."),
-  // Campo honeypot: invisible para personas, atractivo para bots. Si llega
-  // con contenido, se descarta la solicitud silenciosamente.
-  company: z.string().max(0, "Solicitud inválida.").optional().or(z.literal("")),
+  // Autorización de tratamiento de datos (Ley 1581 de 2012).
+  consent: z.literal(true, { message: "Debes autorizar el tratamiento de tus datos." }),
+  // Campo honeypot: invisible para personas, atractivo para bots. Se acepta
+  // con contenido para que el endpoint lo descarte sin delatar la trampa.
+  company: z.string().optional(),
 });
 
 export type ContactFormValues = z.infer<typeof contactFormSchema>;
