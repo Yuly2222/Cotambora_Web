@@ -21,7 +21,7 @@ const sections: LegalSection[] = [
     items: [
       "Formulario de contacto: tu nombre, tu correo electrónico y lo que escribas en el mensaje. No incluyas datos sensibles, como información de salud.",
       "WhatsApp, correo o teléfono: los datos que nos compartas al escribirnos o llamarnos.",
-      "Datos técnicos: la dirección IP, que usamos para limitar envíos abusivos del formulario, y estadísticas de visitas agregadas.",
+      "Datos técnicos: la dirección IP, que usamos para limitar envíos abusivos del formulario, y, solo si aceptas las cookies, estadísticas de uso del sitio.",
     ],
   },
   {
@@ -36,14 +36,16 @@ const sections: LegalSection[] = [
   {
     title: "Con quién los compartimos",
     paragraphs: [
-      "Usamos proveedores que tratan datos por encargo nuestro: Vercel (alojamiento y estadísticas del sitio), Resend (envío de los mensajes del formulario) y Google (correo electrónico). Pueden procesar la información en servidores fuera de Colombia, incluido Estados Unidos.",
+      "Usamos proveedores que tratan datos por encargo nuestro: Vercel (alojamiento del sitio), Resend (envío de los mensajes del formulario) y Google (correo electrónico y, si aceptas las cookies, estadísticas con Google Analytics). Pueden procesar la información en servidores fuera de Colombia, incluido Estados Unidos.",
       "Si nos escribes por WhatsApp o reproduces un video de YouTube, también aplican las políticas de privacidad de esas plataformas. También podemos entregar información cuando una autoridad competente lo exija.",
     ],
   },
   {
     title: "Cookies",
     paragraphs: [
-      "Este sitio no usa cookies propias de publicidad ni de seguimiento. Los videos se insertan con el modo de privacidad mejorada de YouTube, pero YouTube puede guardar información en tu dispositivo cuando los reproduces.",
+      "Solo si las aceptas en el aviso, usamos cookies de Google Analytics (_ga y las que empiezan por _ga_) para saber, por ejemplo, qué páginas se visitan y desde qué tipo de dispositivo. Pueden durar hasta 2 años. No usamos cookies de publicidad.",
+      "Si las rechazas, Google Analytics no se carga y el sitio funciona igual. Puedes cambiar tu elección en “Configurar cookies”, en el pie de página. Tu elección se guarda en tu navegador.",
+      "Los videos se insertan con el modo de privacidad mejorada de YouTube, pero YouTube puede guardar información en tu dispositivo cuando los reproduces.",
     ],
   },
   {
@@ -77,5 +79,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function PrivacyPage() {
-  return <LegalPage title="Política de privacidad" updated="26 de diciembre de 2026" sections={sections} />;
+  return <LegalPage title="Política de privacidad" updated="27 de diciembre de 2026" sections={sections} />;
 }
