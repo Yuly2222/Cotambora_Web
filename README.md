@@ -99,7 +99,7 @@ Todas las fotos van dentro de `public/images/` con el nombre exacto de esta tabl
 
 **Para agregar una foto nueva a la galería**: añade un objeto `{ id, slug, alt }` al arreglo `galleryImages`, y sube `public/images/galeria/{slug}.jpg`.
 
-**Inicio (Hero)**: el carrusel muestra las fotos de `public/images/eventos/`. Para agregar o quitar una, sube/borra el archivo ahí y actualiza el arreglo `eventPhotos` en [`Hero.tsx`](src/components/sections/Hero.tsx) (requiere deploy). Si el arreglo queda vacío, usa como respaldo las fotos de `public/images/programas/`.
+**Inicio (portada)**: es un collage animado con fotos recortadas (`.webp` con fondo transparente) en `public/images/portada/`. Para cambiar una figura, reemplaza su archivo con el mismo nombre; si cambia de tamaño, o para agregar o quitar figuras, edita el arreglo `figuras` en [`Portada.tsx`](src/components/sections/Portada.tsx).
 
 > Antes estas fotos vivían en Vercel Blob y se listaban en cada visita; eso agotó la cuota gratuita de operaciones de Blob y pausó el proyecto. Por eso ahora son archivos estáticos.
 

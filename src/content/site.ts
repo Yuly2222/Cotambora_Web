@@ -259,6 +259,7 @@ export const programs: CulturalGroup[] = [
     price: "$2'000.000 COP",
     videos: [
       "https://youtu.be/n9iCc06b_1I?si=gM-nGT9vhw3zTnQn",
+      "https://youtube.com/shorts/Y2Boc8YZEnk?si=PELULF3icNYx_Scv",
     ],
   },
   {
@@ -267,12 +268,15 @@ export const programs: CulturalGroup[] = [
       "Papayera tocando instrumentos de viento en una plaza",
       "Tres músicos de la papayera con sombrero vueltiao y trombones",
     ],
-    name: "Papayera",
-    category: "Música de vientos",
+    name: "Banda Fiestera",
+    category: "Música de vientos y percusión",
     description:
-      "Banda de vientos tradicional, infaltable en fiestas, desfiles y celebraciones populares.",
-    price: "$800.000 COP – $2'500.000 COP",
-    videos: [],
+      "Banda de vientos tradicional, infaltable en fiestas, desfiles y celebraciones populares. Formato pequeño (6 Músicos) y grande (20 Músicos) ",
+    price: "$850.000 COP – $5'000.000 COP",
+    videos: [
+      "https://youtube.com/shorts/V69TPDHiQR4?si=2hVa5BF3AuLpAK4Z",
+      "https://youtube.com/shorts/Y2Boc8YZEnk?si=PELULF3icNYx_Scv",
+    ],
   },
 ];
 

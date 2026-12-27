@@ -12,6 +12,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 export function Contact({ defaultMessage }: { defaultMessage?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [consent, setConsent] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,7 +25,7 @@ export function Contact({ defaultMessage }: { defaultMessage?: string }) {
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
       message: String(formData.get("message") ?? ""),
-      consent: formData.get("consent") === "on",
+      consent,
       company: String(formData.get("company") ?? ""), // honeypot
     };
 
@@ -53,6 +54,7 @@ export function Contact({ defaultMessage }: { defaultMessage?: string }) {
       }
 
       form.reset();
+      setConsent(false);
       setStatus("success");
     } catch {
       setErrorMessage("No se pudo enviar el mensaje. Revisa tu conexión e intenta de nuevo.");
@@ -143,6 +145,8 @@ export function Contact({ defaultMessage }: { defaultMessage?: string }) {
                   name="consent"
                   type="checkbox"
                   required
+                  checked={consent}
+                  onChange={(event) => setConsent(event.target.checked)}
                   className="mt-0.5 h-5 w-5 shrink-0 accent-brand focus-visible:outline-brand"
                 />
                 <label htmlFor="consent" className="text-sm leading-relaxed text-ink-600">
@@ -157,8 +161,8 @@ export function Contact({ defaultMessage }: { defaultMessage?: string }) {
 
               <button
                 type="submit"
-                disabled={status === "submitting"}
-                className="inline-flex w-full items-center justify-center rounded-sm bg-accent-500 px-6 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                disabled={!consent || status === "submitting"}
+                className="inline-flex w-full items-center justify-center rounded-sm bg-accent-500 px-6 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-accent-600 disabled:cursor-not-allowed disabled:bg-ink-100 disabled:text-ink-400 sm:w-auto"
               >
                 {status === "submitting" ? "Enviando..." : "Enviar mensaje"}
               </button>
