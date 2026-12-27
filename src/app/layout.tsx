@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Sora } from "next/font/google";
 import { headers } from "next/headers";
 import { siteConfig } from "@/content/site";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import "./globals.css";
 
@@ -49,17 +50,14 @@ export default async function RootLayout({
   // distinto en cada request para la CSP, así que la página no puede
   // quedar prerenderizada de forma estática con un nonce fijo (o ausente),
   // o el navegador bloqueará los scripts por no coincidir con el header CSP.
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  await headers();
 
   return (
     <html lang="es" className={`${sans.variable} ${display.variable}`}>
       <body className="font-sans">
         {children}
         <WhatsAppButton />
-        {/* Vercel Web Analytics, sin cookies. Se activa en Vercel > Analytics > Enable. */}
-        {process.env.VERCEL_ENV === "production" ? (
-          <script defer nonce={nonce} src="/_vercel/insights/script.js" />
-        ) : null}
+        <CookieConsent />
       </body>
     </html>
   );

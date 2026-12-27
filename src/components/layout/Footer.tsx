@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { navLinks, siteConfig } from "@/content/site";
+import { CookieSettingsButton } from "@/components/layout/CookieConsent";
 import { Container } from "@/components/ui/Container";
 
 export function Footer() {
@@ -69,6 +70,7 @@ export function Footer() {
             <Link href="/terminos" className="py-1 hover:text-accent-100">
               Términos y condiciones
             </Link>
+            <CookieSettingsButton className="py-1 hover:text-accent-100" />
           </div>
         </div>
       </Container>

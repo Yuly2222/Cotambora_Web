@@ -152,7 +152,7 @@ Flujo de un cambio: commits en `dev` → PR `dev` → `test` (se revisa en el do
 En **Vercel** (Settings del proyecto):
 
 1. **Domains**: `dev.corporacioncotambora.org` → Preview, rama `dev`; `test.corporacioncotambora.org` → Preview, rama `test`.
-2. **Environment Variables**: `NEXT_PUBLIC_SITE_URL` (Config) una por ambiente — Production, y Preview limitada a la rama `test` y a la rama `dev`. `RESEND_API_KEY` (Secret) y `CONTACT_EMAIL_TO` solo en Production, para que dev y test no envíen correos reales.
+2. **Environment Variables**: `NEXT_PUBLIC_SITE_URL` (Config) una por ambiente — Production, y Preview limitada a la rama `test` y a la rama `dev`. `RESEND_API_KEY` (Secret) y `CONTACT_EMAIL_TO` solo en Production, para que dev y test no envíen correos reales. `NEXT_PUBLIC_GA_ID` (Config), el ID de Google Analytics, también solo en Production; al cambiarlo hay que volver a desplegar. Sin él no hay analítica ni aviso de cookies (`CookieConsent.tsx`).
 
 En **GitHub** → Settings → Rules → Rulesets: proteger `main` y `test` (sin borrado ni force push, PR obligatorio con 0 aprobaciones y solo *Merge*, check obligatorio *Lint, build y typecheck*, bypass list vacía).
 
